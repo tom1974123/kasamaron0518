@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kasamarron cafe ひたちなか｜紅はるか・干し芋・栗スイーツのカフェ</title>
+  <meta name="description" content="茨城県ひたちなか市の素材を活かした、紅はるか・焼き芋・干し芋・笠間の栗スイーツを楽しめるナチュラルモダンなカフェ。" />
+
+  <style>
+    :root {
+      --black: #0b0907;
+      --brown: #2b1a12;
+      --deep-brown: #17110d;
+      --gold: #a7772c;
+      --gold-light: #c59b52;
+      --cream: #f5eee3;
+      --paper: #efe4d3;
+      --line: #d4c3a8;
+      --text: #2c1b12;
+      --muted: #756757;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", "Yu Mincho", serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.8;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .section-label {
+      color: var(--gold);
+      letter-spacing: .15em;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border: 1px solid rgba(255,255,255,.42);
+      background: rgba(0,0,0,.32);
+      color: #fff;
+      font-size: 14px;
+      transition: .3s ease;
+    }
+
+    .btn:hover {
+      background: #fff;
+      color: var(--brown);
+    }
+
+    .btn.gold {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .btn.light {
+      background: #fff;
+      color: var(--brown);
+      border-color: #fff;
+    }
+
+    .btn.outline-dark {
+      color: var(--text);
+      border-color: #bfa98b;
+      background: transparent;
+    }
+
+    .placeholder-box {
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      background:
+        linear-gradient(135deg, rgba(167,119,44,.18) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(167,119,44,.18) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(167,119,44,.18) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(167,119,44,.18) 25%, #d9c7ab 25%);
+      background-position: 12px 0, 12px 0, 0 0, 0 0;
+      background-size: 24px 24px;
+      border: 2px dashed rgba(167,119,44,.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #7b5a2c;
+      font-size: 13px;
+      letter-spacing: .08em;
+      padding: 12px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 720px;
+      overflow: hidden;
+      color: #fff;
+      background: #000;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.5));
+    }
+
+    .hero-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 48px;
+    }
+
+    .logo {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .logo-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 22px;
+    }
+
+    .logo-text-main {
+      font-size: 19px;
+      letter-spacing: .06em;
+    }
+
+    .logo-text-sub {
+      font-size: 13px;
+      letter-spacing: .18em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+      font-size: 12px;
+      letter-spacing: .14em;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      padding: 120px 48px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: 1.35;
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+
+    .hero-copy {
+      margin-top: 28px;
+      font-size: 18px;
+      letter-spacing: .08em;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 52px;
+    }
+
+    .concept {
+      display: grid;
+      grid-template-columns: .95fr 1.65fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .concept-text {
+      padding: 70px 48px;
+      background: #f8f0e5;
+    }
+
+    .concept h2,
+    .story h2,
+    .store h2,
+    .access h2 {
+      font-size: 34px;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    .concept p,
+    .story p {
+      margin-top: 26px;
+      font-size: 14px;
+    }
+
+    .concept-gallery {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      min-height: 430px;
+      gap: 1px;
+      background: var(--cream);
+    }
+
+    .menu-section {
+      background: var(--black);
+      color: #fff;
+      padding: 64px 48px;
+      border-bottom: 1px solid #5a4026;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(6,1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .menu-card {
+      background: #17130f;
+      overflow: hidden;
+      position: relative;
+      min-height: 300px;
+    }
+
+    .menu-image {
+      height: 180px;
+    }
+
+    .menu-card-body {
+      padding: 16px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #9c7135;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #0d0b09;
+      color: #fff;
+    }
+
+    .story-left {
+      position: relative;
+      min-height: 430px;
+      padding: 60px 48px;
+      overflow: hidden;
+    }
+
+    .story-left::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.45));
+    }
+
+    .story-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .story-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 460px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 2px;
+      padding: 2px;
+    }
+
+    .story-grid .placeholder-box {
+      min-height: 214px;
+    }
+
+    .gallery-section {
+      background: #0d0b09;
+      color: #fff;
+      padding: 48px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(6,1fr);
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .gallery-grid .placeholder-box {
+      min-height: 150px;
+    }
+
+    .store {
+      display: grid;
+      grid-template-columns: .7fr 1.4fr;
+      gap: 36px;
+      padding: 70px 48px;
+      background: #f8f0e5;
+    }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 18px;
+    }
+
+    .store-card {
+      background: #111;
+      color: #fff;
+      min-height: 240px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .store-image {
+      height: 180px;
+    }
+
+    .store-card-text {
+      padding: 16px;
+      font-size: 14px;
+    }
+
+    .access {
+      display: grid;
+      grid-template-columns: .75fr 1fr .9fr;
+    }
+
+    .access-info {
+      padding: 56px 48px;
+      background: #f8f0e5;
+    }
+
+    .access-image {
+      min-height: 420px;
+    }
+
+    .map-box {
+      min-height: 420px;
+      background: #e7ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #5d6770;
+    }
+
+    .footer {
+      background: #12100d;
+      color: #fff;
+      padding: 54px 48px 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(5,1fr);
+      gap: 34px;
+    }
+
+    .footer h3 {
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      font-size: 13px;
+      letter-spacing: .18em;
+      font-weight: 400;
+    }
+
+    .footer li {
+      list-style: none;
+      margin-bottom: 6px;
+      color: rgba(255,255,255,.65);
+      font-size: 13px;
+    }
+
+    .footer-bottom {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255,255,255,.42);
+      font-size: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      .concept,
+      .story,
+      .store,
+      .access {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid,
+      .gallery-grid,
+      .store-grid,
+      .concept-gallery {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header,
+      .hero-content,
+      .concept-text,
+      .menu-section,
+      .story-left,
+      .gallery-section,
+      .store,
+      .access-info,
+      .footer {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .menu-grid,
+      .gallery-grid,
+      .store-grid,
+      .concept-gallery,
+      .story-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-placeholder">
+        <div class="placeholder-box">HERO背景画像 / 動画をここに挿入</div>
+      </div>
+      <div class="hero-bg"></div>
+
+      <header class="site-header">
+        <div class="logo">
+          <div class="logo-mark">◇</div>
+          <div>
+            <div class="logo-text-main">kasamarron cafe</div>
+            <div class="logo-text-sub">ひたちなか</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="#">CONCEPT</a>
+          <a href="#">MENU</a>
+          <a href="#">STORY</a>
+          <a href="#">FARM</a>
+          <a href="#">GALLERY</a>
+          <a href="#">ONLINE STORE</a>
+          <a href="#">ACCESS</a>
+        </nav>
+      </header>
+
+      <div class="hero-content">
+        <h1>素材の甘さは、<br>ここまで深くなる。</h1>
+        <p class="hero-copy">ひたちなかの土、薪の香り、紅はるかの余韻。</p>
+
+        <div class="hero-buttons">
+          <a class="btn gold">MENUを見る →</a>
+          <a class="btn">ONLINE STOREへ →</a>
+          <a class="btn light">ACCESSを見る →</a>
+          <a class="btn">Instagramを見る →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEPT -->
+    <section class="concept">
+      <div class="concept-text">
+        <div class="section-label">CONCEPT</div>
+        <h2>火と土から生まれる、<br>やさしい甘さ。</h2>
+
+        <p>
+          有機栽培で育てた紅はるかを、薪で釜蒸しし、天日干しで仕上げる。
+          自然と手仕事が重なり、深い甘みが生まれます。
+        </p>
+
+        <a class="btn outline-dark">CONCEPTを詳しく見る →</a>
+      </div>
+
+      <div class="concept-gallery">
+        <div class="placeholder-box">畑写真</div>
+        <div class="placeholder-box">薪釜写真</div>
+        <div class="placeholder-box">干し芋写真</div>
+        <div class="placeholder-box">手仕事写真</div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu-section">
+      <div class="section-label">SIGNATURE MENU</div>
+      <h2>看板メニュー</h2>
+
+      <div class="menu-grid">
+
+        <article class="menu-card">
+          <div class="badge">人気<br>No.1</div>
+          <div class="menu-image">
+            <div class="placeholder-box">バスクチーズケーキ画像</div>
+          </div>
+          <div class="menu-card-body">
+            おいものバスクチーズケーキ<br>
+            ¥650
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-image">
+            <div class="placeholder-box">焼き芋ブリュレ画像</div>
+          </div>
+          <div class="menu-card-body">
+            焼き芋ブリュレ<br>
+            ¥650
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-image">
+            <div class="placeholder-box">モンブラン画像</div>
+          </div>
+          <div class="menu-card-body">
+            笠間栗のモンブランパフェ<br>
+            ¥1,100
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-image">
+            <div class="placeholder-box">ジェラート画像</div>
+          </div>
+          <div class="menu-card-body">
+            紅はるかジェラート<br>
+            ¥550
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-image">
+            <div class="placeholder-box">ラテ画像</div>
+          </div>
+          <div class="menu-card-body">
+            干し芋ラテ<br>
+            ¥650
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-image">
+            <div class="placeholder-box">トースト画像</div>
+          </div>
+          <div class="menu-card-body">
+            焼き芋トースト<br>
+            ¥750
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story">
+
+      <div class="story-left">
+        <div class="story-placeholder">
+          <div class="placeholder-box">STORY背景画像</div>
+        </div>
+
+        <div class="story-inner">
+          <div class="section-label">STORY</div>
+          <h2>なぜ、このCafeを<br>つくるのか。</h2>
+
+          <p>
+            地域の農業と福祉に寄り添い、人とのつながりを大切にしながら、
+            手仕事のぬくもりを届けたい。
+          </p>
+
+          <a class="btn">STORYを読む →</a>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <div class="placeholder-box">店内写真</div>
+        <div class="placeholder-box">スイーツ写真</div>
+        <div class="placeholder-box">カフェ空間写真</div>
+        <div class="placeholder-box">スタッフ写真</div>
+      </div>
+
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section">
+      <div class="section-label">GALLERY</div>
+      <h2>日常に、少し特別な時間を。</h2>
+
+      <div class="gallery-grid">
+        <div class="placeholder-box">ギャラリー画像</div>
+        <div class="placeholder-box">ギャラリー画像</div>
+        <div class="placeholder-box">ギャラリー画像</div>
+        <div class="placeholder-box">ギャラリー画像</div>
+        <div class="placeholder-box">ギャラリー画像</div>
+        <div class="placeholder-box">ギャラリー画像</div>
+      </div>
+    </section>
+
+    <!-- STORE -->
+    <section class="store">
+      <div>
+        <div class="section-label">ONLINE STORE</div>
+        <h2>大切な人への贈り物に、<br>ひたちなかの恵みを。</h2>
+
+        <a class="btn outline-dark">ONLINE STOREへ →</a>
+      </div>
+
+      <div class="store-grid">
+
+        <article class="store-card">
+          <div class="store-image">
+            <div class="placeholder-box">干し芋ギフト画像</div>
+          </div>
+          <div class="store-card-text">
+            干し芋ギフトBOX<br>¥3,240〜
+          </div>
+        </article>
+
+        <article class="store-card">
+          <div class="store-image">
+            <div class="placeholder-box">チーズケーキ画像</div>
+          </div>
+          <div class="store-card-text">
+            バスクチーズケーキ<br>¥3,780
+          </div>
+        </article>
+
+        <article class="store-card">
+          <div class="store-image">
+            <div class="placeholder-box">焼き芋セット画像</div>
+          </div>
+          <div class="store-card-text">
+            季節の焼き芋セット<br>¥2,980〜
+          </div>
+        </article>
+
+        <article class="store-card">
+          <div class="store-image">
+            <div class="placeholder-box">栗スイーツ画像</div>
+          </div>
+          <div class="store-card-text">
+            栗スイーツギフト<br>¥3,240〜
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ACCESS -->
+    <section class="access">
+
+      <div class="access-info">
+        <div class="section-label">ACCESS</div>
+
+        <h2>自然に包まれた、<br>ひたちなかのカフェ。</h2>
+
+        <div style="margin-top:24px;font-size:14px;">
+          店舗名　kasamarron cafe ひたちなか<br>
+          住所　〒312-XXXX 茨城県ひたちなか市〇〇町1-2-3<br>
+          営業時間　10:00〜17:00<br>
+          定休日　火曜日<br>
+          駐車場　10台駐車可
+        </div>
+      </div>
+
+      <div class="access-image">
+        <div class="placeholder-box">店舗外観写真</div>
+      </div>
+
+      <div class="map-box">
+        <div>
+          <div style="font-size:48px;">📍</div>
+          Google Map埋め込みエリア
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <div class="footer-grid">
+
+        <div>
+          <div class="logo">
+            <div class="logo-mark">◇</div>
+            <div>
+              <div class="logo-text-main">kasamarron cafe</div>
+              <div class="logo-text-sub">ひたちなか</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3>MENU</h3>
+          <ul>
+            <li>看板メニュー</li>
+            <li>季節限定メニュー</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>STORY</h3>
+          <ul>
+            <li>私たちの想い</li>
+            <li>福祉への取り組み</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>FARM</h3>
+          <ul>
+            <li>農園のこと</li>
+            <li>栽培へのこだわり</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>ONLINE STORE</h3>
+          <ul>
+            <li>商品一覧</li>
+            <li>ギフトセット</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>ACCESS</h3>
+          <ul>
+            <li>店舗情報</li>
+            <li>アクセス</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>プライバシーポリシー ｜ FAQ ｜ サイトマップ</span>
+        <span>© kasamarron cafe ひたちなか</span>
+      </div>
+
+    </footer>
+
+  </main>
+
+</body>
+</html>
